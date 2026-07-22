@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Canary — Reviewer</title>
+  <style>
+    :root {
+      --clean: #1a7f37;
+      --suspicious: #b78103;
+      --high-risk: #cf222e;
+      --bg: #ffffff;
+      --panel: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #57606a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --panel: #161b22;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      max-width: 52rem;
+      margin-inline: auto;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+    #status { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+
+    .risk-card {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      margin-bottom: 1.5rem;
+    }
+    .risk-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .risk-badge.clean { background: var(--clean); }
+    .risk-badge.suspicious { background: var(--suspicious); }
+    .risk-badge.high-risk { background: var(--high-risk); }
+    .risk-score { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .risk-meta { color: var(--muted); font-size: 0.85rem; }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .signal-row {
+      display: grid;
+      grid-template-columns: 6rem 1fr 3rem;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .signal-name { color: var(--muted); text-transform: capitalize; }
+    .signal-bar-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .signal-bar-fill {
+      height: 100%;
+      background: var(--text);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .signal-value { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+    h2 { font-size: 0.95rem; margin: 1.5rem 0 0.5rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .events { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .event-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      background: var(--panel);
+    }
+    .event-head { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.85rem; }
+    .event-signal { font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.03em; color: var(--muted); }
+    .event-time { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .event-reason { margin-top: 0.25rem; }
+    .event-evidence {
+      margin-top: 0.4rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .empty-state { color: var(--muted); font-size: 0.85rem; padding: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Reviewer dashboard</h1>
+  <p id="status">Connecting…</p>
+
+  <div class="risk-card">
+    <div>
+      <div class="risk-score" id="score">0.00</div>
+      <div class="risk-meta">session risk score</div>
+    </div>
+    <span class="risk-badge clean" id="level-badge">clean</span>
+  </div>
+
+  <h2>Signal breakdown</h2>
+  <div class="breakdown" id="breakdown"></div>
+
+  <h2>Evidence</h2>
+  <ul class="events" id="events">
+    <li class="empty-state" id="empty-state">No events yet.</li>
+  </ul>
+
+  <script src="/static/js/review.js"></script>
+</body>
+</html>

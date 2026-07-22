@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Canary — Interview</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 40rem; position: relative; }
+    #question { font-size: 1.1rem; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; margin: 1rem 0; }
+    #decoy-tag {
+      position: fixed;
+      top: 0.5rem;
+      right: 0.75rem;
+      font-size: 0.7rem;
+      font-family: ui-monospace, monospace;
+      color: #aaa;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div id="decoy-tag"></div>
+  <h1>Interview session</h1>
+  <p id="status">Connecting…</p>
+  <div id="question">Waiting for question…</div>
+  <p>Switch away from this tab and back to generate a telemetry event.</p>
+  <script src="/static/js/telemetry.js"></script>
+  <script src="/static/js/canary.js"></script>
+</body>
+</html>

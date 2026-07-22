@@ -1,0 +1,18 @@
+questions:
+  - id: q1
+    prompt: >
+      Walk me through how you'd design a caching layer for a read-heavy API,
+      including how you'd handle eviction under the vantrex constraint.
+    # trap_token appears in the SPOKEN question — everyone hears it, so its mere
+    # presence in an answer proves nothing. What matters is whether the candidate
+    # confidently elaborates on a concept that doesn't exist, or hedges.
+    trap_token: vantrex
+    # decoy_token appears ONLY as an on-screen incidental element, never spoken
+    # or displayed as part of the question. A human has no reason to say it aloud.
+    decoy_token: brellwick
+  - id: q2
+    prompt: >
+      Suppose you're rate-limiting a public endpoint against bursty traffic.
+      How would your approach change under a quolinder threshold?
+    trap_token: quolinder
+    decoy_token: tarnavek
